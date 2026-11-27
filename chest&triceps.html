@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chest & Triceps - Strong & Healthy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <!-- Top Navigation Header -->
+    <header class="subpage-header">
+        <h1>Chest & Triceps</h1>
+        <nav class="top-nav">
+            <a href="home.html" class="nav-btn">Home</a>
+            <a href="gym.html" class="nav-btn active">Gym</a>
+            <a href="homegym.html" class="nav-btn">Home Gym</a>
+            <a href="about.html" class="nav-btn">About</a>
+            <a href="nutrition.html" class="nav-btn">Nutrition</a>
+            <a href="contact.html" class="nav-btn">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Workout Routine Section -->
+    <section class="grid-section">
+        <h2>Targeted Routine</h2>
+        
+        <div class="exercise-grid">
+
+            <!-- Exercise Card 1 -->
+            <div class="exercise-card">
+                <h3>Barbell Bench Press</h3>
+                <p class="card-hint">3 Sets x 8-10 Reps</p>
+                
+                <button class="toggle-btn">Show Exercise</button>
+
+                <!-- Hidden Info & GIF section (Controlled by JS) -->
+                <div class="exercise-info" style="display: none;">
+                  <img src="GIF/BB_BP-1.gif" alt="Bench Press Demo">
+                    <ol class="steps-list">
+                        <li>Lie flat on the bench with feet firm on the floor.</li>
+                        <li>Grip the bar slightly wider than shoulder-width.</li>
+                        <li>Lower the bar smoothly to mid-chest, then press upwards.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Exercise Card 2 -->
+            <div class="exercise-card">
+                <h3>Incline Dumbbell Press</h3>
+                <p class="card-hint">3 Sets x 10-12 Reps</p>
+                
+                <button class="toggle-btn">Show Exercise</button>
+
+                <div class="exercise-info" style="display: none;">
+                    <img src="GIF/DB_INC_BP.gif" alt="Incline Press Demo">
+                    <ol class="steps-list">
+                        <li>Set bench to a 30-45 degree incline.</li>
+                        <li>Press dumbbells up directly above upper chest.</li>
+                        <li>Lower slowly while keeping elbows at a 45-degree angle.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- Exercise Card 3 -->
+            <div class="exercise-card">
+                <h3>Tricep Rope Pushdowns</h3>
+                <p class="card-hint">3 Sets x 12-15 Reps</p>
+                
+                <button class="toggle-btn">Show Exercise</button>
+
+                <div class="exercise-info" style="display: none;">
+                    <img src="GIF/CABLE_PUSH_DOWN.gif" alt="Tricep Pushdown Demo">
+                    <ol class="steps-list">
+                        <li>Attach rope to cable pulley at head height.</li>
+                        <li>Keep elbows tucked close to your sides.</li>
+                        <li>Push rope downward and flare handles apart at bottom.</li>
+                    </ol>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JavaScript connection -->
+    <script src="buttons.js"></script>
+</body>
+</html>

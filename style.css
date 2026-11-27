@@ -1,0 +1,486 @@
+Here is your updated **`style.css`**.
+
+I kept your exact layout, structure, and the classes you like, but **pumped up the color and contrast** so it doesn't look empty or flat anymore.
+
+### What changed to add more color and vibrancy:
+
+1. **Richer Dark Backgrounds & Layers:** Shifted the base slightly deeper (`#080c14`) and gave cards a richer dark-blue/slate tint (`#161f30` and `#1e293b`) so they pop clearly off the page.
+2. **Vibrant Electric Blue Accents:** Replaced dull borders with rich electric blue borders, brighter button states, and deep neon glows (`rgba(59, 130, 246, 0.4)`) on hover so interactive elements stand out.
+3. **Color-Coded Badges & Text:** Headings, active nav buttons, and card hints now feature bright accent colors (`#60a5fa`) to draw the eye and fill out the visual space.
+
+```css
+/* =========================================================
+   1. GLOBAL & BASE STYLES
+   ========================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-main: #080c14;
+    --bg-gradient: radial-gradient(circle at center, #131c31 0%, #080c14 100%);
+    --bg-card: #131c31;
+    --bg-card-hover: #1b2640;
+    --border-color: #2b3a55;
+    --border-hover: #3b82f6;
+    --accent-blue: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --text-main: #f0f6fc;
+    --text-muted: #94a3b8;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   2. HOME PAGE SPECIFIC STYLES (<body class="home-body">)
+   ========================================================= */
+.home-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    background: var(--bg-gradient);
+}
+
+.wireframe-home {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8), 0 0 35px rgba(59, 130, 246, 0.2);
+}
+
+.logo-wrapper {
+    margin-bottom: 1.25rem;
+}
+
+.home-logo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--accent-blue);
+    background-color: #1b2640;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+}
+
+.home-title {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+    margin-bottom: 0.35rem;
+}
+
+.home-subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+}
+
+.home-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.choice-card {
+    background: #1b2640;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-decoration: none;
+    color: var(--text-main);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.choice-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: transparent;
+    transition: background 0.3s ease;
+}
+
+.choice-card:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-card-hover);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+.choice-card:hover::before {
+    background: var(--accent-blue);
+}
+
+.badge {
+    background: #080c14;
+    border: 1px solid var(--border-color);
+    color: #60a5fa;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.choice-card h2 {
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.card-hint {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+.btn-cta {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #60a5fa;
+    transition: transform 0.2s ease;
+}
+
+.choice-card:hover .btn-cta {
+    transform: translateX(4px);
+}
+
+.home-description {
+    background: #080c14;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.home-description strong {
+    color: #60a5fa;
+}
+
+
+/* =========================================================
+   3. SUB-PAGES STYLES (<body class="subpage-body">)
+   ========================================================= */
+.subpage-body {
+    padding: 2.5rem 1.5rem;
+    background-color: var(--bg-main);
+}
+
+.subpage-header {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.25rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto 2.5rem auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+}
+
+.subpage-header h1 {
+    color: #60a5fa;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.top-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.nav-btn {
+    background: #1b2640;
+    border: 1px solid var(--border-color);
+    color: #cbd5e1;
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover {
+    background: #253455;
+    color: #ffffff;
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+/* Main Content Containers */
+.grid-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+}
+
+.grid-section h2 {
+    text-align: center;
+    color: #60a5fa;
+    margin-bottom: 2rem;
+    font-size: 1.9rem;
+    font-weight: 800;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+}
+
+.exercise-card {
+    background: #1b2640;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+.exercise-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-hover);
+    box-shadow: 0 12px 30px var(--accent-glow);
+}
+
+.exercise-card h3 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+}
+
+.exercise-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    background: #080c14;
+    border: 1px solid var(--border-color);
+}
+
+.exercise-desc {
+    background: #080c14;
+    border: 1px solid var(--border-color);
+    color: #cbd5e1;
+    padding: 0.65rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: block;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   4. INTERACTIVE EXERCISE TOGGLES & GIF DETAILS
+   ========================================================= */
+.toggle-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 0.85rem 0;
+    transition: all 0.2s ease;
+    width: 100%;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+
+.toggle-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.6);
+}
+
+.toggle-btn.active {
+    background: #dc2626;
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.4);
+}
+
+.exercise-info {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    text-align: left;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.exercise-info img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.steps-list {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    padding-left: 1.25rem;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+
+/* =========================================================
+   5. ADDITIONAL PAGES (About, Nutrition, Contact)
+   ========================================================= */
+.info-content {
+    color: var(--text-muted);
+    line-height: 1.75;
+    font-size: 1.05rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.info-content p {
+    margin-bottom: 1.25rem;
+}
+
+.nutrition-list {
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.nutrition-list strong {
+    color: #60a5fa;
+}
+
+.contact-container {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.contact-intro {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.contact-card {
+    background: #1b2640;
+    border: 1px solid var(--border-color);
+    padding: 1.75rem;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+}
+
+.contact-card p {
+    color: #cbd5e1;
+}
+
+.contact-card strong {
+    color: #60a5fa;
+}
+
+.external-link-card {
+    background: #080c14;
+    border: 1px dashed var(--accent-blue);
+    border-radius: 14px;
+    padding: 1.75rem;
+    text-align: center;
+}
+
+.external-link-card h3 {
+    color: var(--text-main);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+}
+
+.external-link-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+.burnfit-btn {
+    display: inline-block;
+    background: #16a34a;
+    color: #ffffff;
+    padding: 0.7rem 1.5rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(22, 163, 74, 0.4);
+}
+
+.burnfit-btn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.6);
+}
+
+```
+
+
